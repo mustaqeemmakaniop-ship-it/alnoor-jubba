@@ -3,8 +3,10 @@ import {
   BrandInfo,
   DEFAULT_STORE_CONFIG,
   FabricItem,
+  getSizeStock,
   HeroConfig,
   Order,
+  OrderItem,
   OrderStatus,
   PaymentMethod,
   Product,
@@ -14,8 +16,28 @@ import {
 } from '../data/products';
 
 const STORAGE_KEY = 'al-noor-jubba-store-v3';
+const LOCAL_ORDERS_KEY = 'al-noor-jubba-orders-v1';
 const ADMIN_TOKEN_KEY = 'al-noor-admin-token';
 const DEFAULT_ADMIN_HASH = '8e9d5f3c1a437fafbaa3911a594a1ab4ab7dbdfda721913a72dce0eea148b046';
+
+function readLocalOrders(): Order[] {
+  try {
+    const raw = localStorage.getItem(LOCAL_ORDERS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as Order[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalOrders(orders: Order[]): void {
+  try {
+    localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(orders));
+  } catch {
+    // ignore
+  }
+}
 
 function isJsonResponse(resp: Response): boolean {
   const ct = resp.headers.get('content-type') || '';
@@ -97,6 +119,7 @@ interface StoreContextValue {
     currentPassword: string,
     newPassword: string
   ) => Promise<{ ok: boolean; message?: string; error?: string }>;
+  cloudSyncWarning: string | null;
   hasLocalEdits: boolean;
 }
 
@@ -160,6 +183,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [hasLocalEdits, setHasLocalEdits] = useState<boolean>(initial.hasLocal);
   const [adminAuthenticated, setAdminAuthenticated] = useState<boolean>(false);
   const [adminAuthChecking, setAdminAuthChecking] = useState<boolean>(false);
+  const [cloudSyncWarning, setCloudSyncWarning] = useState<string | null>(null);
   const syncTimerRef = useRef<number | null>(null);
 
   const authHeaders = useCallback((): Record<string, string> => {
@@ -218,17 +242,29 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         body: JSON.stringify({ password }),
       });
       if (isJsonResponse(resp)) {
-        const data = (await resp.json()) as { ok?: boolean; token?: string; error?: string };
-        if (resp.ok && data.ok && data.token) {
-          try {
-            sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
-          } catch {
-            // ignore
+        const data = (await resp.json()) as {
+          ok?: boolean;
+          token?: string;
+          missingBinding?: boolean;
+          error?: string;
+        };
+        if (resp.status === 503 && data.missingBinding) {
+          setCloudSyncWarning(
+            'Cloudflare D1 database ("DB") abhi bind nahi hua hai. Cross-device live Orders & Stock sync ke liye Cloudflare Pages -> Settings -> Bindings me D1 database ("DB") add karein.'
+          );
+        } else if (resp.ok || resp.status === 401) {
+          if (resp.ok && data.ok && data.token) {
+            try {
+              sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
+            } catch {
+              // ignore
+            }
+            setCloudSyncWarning(null);
+            setAdminAuthenticated(true);
+            return { ok: true };
           }
-          setAdminAuthenticated(true);
-          return { ok: true };
+          return { ok: false, error: data.error || 'Incorrect admin password.' };
         }
-        return { ok: false, error: data.error || 'Incorrect admin password.' };
       }
     } catch {
       // Static hosting fallback below
@@ -533,29 +569,105 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     note?: string;
     items: Array<{ productId: string; size: string; color?: string; quantity: number }>;
   }) => {
+    const saveFallbackLead = () => {
+      const verifiedItems: OrderItem[] = [];
+      for (const reqItem of input.items) {
+        const product = store.products.find((p) => p.id === reqItem.productId);
+        if (!product) continue;
+        const qty = Math.max(1, Math.floor(Number(reqItem.quantity) || 1));
+        verifiedItems.push({
+          productId: product.id,
+          title: product.title,
+          fabric: product.fabric,
+          image: product.image,
+          size: reqItem.size || product.sizes[0] || 'Standard',
+          color: reqItem.color,
+          quantity: qty,
+          unitPrice: product.price,
+        });
+      }
+      if (verifiedItems.length === 0) return;
+      const subtotal = verifiedItems.reduce(
+        (sum, item) => sum + (item.unitPrice ? item.unitPrice * item.quantity : 0),
+        0
+      );
+      const nowIso = new Date().toISOString();
+      const lead: Order = {
+        id: input.orderId,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        source: 'WhatsApp',
+        stockDeducted: false,
+        orderType: 'Retail',
+        paymentMethod: 'WhatsApp Direct',
+        status: 'Pending',
+        estimatedDelivery: '4–7 days across India',
+        customerNotes: input.note?.trim() || undefined,
+        address: {
+          fullName: 'WhatsApp Customer',
+          phone: '',
+          street: input.note?.trim() || 'Ordered directly via WhatsApp Chat',
+          city: '',
+          state: '',
+          pincode: '',
+        },
+        items: verifiedItems,
+        subtotal,
+        shippingFee: 0,
+        total: subtotal,
+        hasQuoteItems: verifiedItems.some((item) => item.unitPrice === null),
+      };
+      const existing = readLocalOrders();
+      if (!existing.some((o) => o.id === lead.id)) {
+        writeLocalOrders([lead, ...existing]);
+      }
+    };
+
     try {
       void fetch('/api/whatsapp-orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(input),
         keepalive: true,
-      }).catch(() => {});
+      })
+        .then(async (resp) => {
+          if (!isJsonResponse(resp)) {
+            saveFallbackLead();
+            return;
+          }
+          if (resp.status === 503) {
+            saveFallbackLead();
+          }
+        })
+        .catch(() => {
+          saveFallbackLead();
+        });
     } catch {
-      // Static fallback
+      saveFallbackLead();
     }
   };
 
   const fetchAdminOrders = useCallback(async (): Promise<Order[]> => {
     try {
       const resp = await fetch('/api/admin/orders', { headers: authHeaders() });
-      if (resp.ok && isJsonResponse(resp)) {
-        const data = (await resp.json()) as { ok?: boolean; orders?: Order[] };
-        if (data.ok && Array.isArray(data.orders)) return data.orders;
+      if (isJsonResponse(resp)) {
+        const data = (await resp.json()) as {
+          ok?: boolean;
+          orders?: Order[];
+          missingBinding?: boolean;
+        };
+        if (resp.status === 503 && data.missingBinding) {
+          setCloudSyncWarning(
+            'Cloudflare D1 database ("DB") abhi bind nahi hua hai. Cross-device live Orders & Stock sync ke liye Cloudflare Pages -> Settings -> Bindings me D1 database ("DB") add karein.'
+          );
+          return readLocalOrders();
+        }
+        if (resp.ok && data.ok && Array.isArray(data.orders)) return data.orders;
       }
     } catch {
-      // ignore
+      // Static fallback
     }
-    return [];
+    return readLocalOrders();
   }, [authHeaders]);
 
   const updateAdminOrder = async (
@@ -580,19 +692,78 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           order?: Order;
           store?: StoreConfig | null;
           stockAction?: 'deducted' | 'restored' | 'none';
+          missingBinding?: boolean;
           error?: string;
         };
-        if (resp.status === 401) setAdminAuthenticated(false);
-        if (resp.ok && data.ok && data.order) {
-          if (data.store) setStore(data.store);
-          return { ok: true, order: data.order, stockAction: data.stockAction };
+        if (resp.status !== 503 || !data.missingBinding) {
+          if (resp.status === 401) setAdminAuthenticated(false);
+          if (resp.ok && data.ok && data.order) {
+            if (data.store) setStore(data.store);
+            return { ok: true, order: data.order, stockAction: data.stockAction };
+          }
+          return { ok: false, error: data.error || 'Failed to update order.' };
         }
-        return { ok: false, error: data.error || 'Failed to update order.' };
       }
-      return { ok: false, error: 'Backend server unreachable.' };
     } catch {
-      return { ok: false, error: 'Backend server unreachable.' };
+      // Fall back to localOrders only when static/no DB
     }
+
+    // Same-browser fallback when DB binding/server isn't attached yet
+    const localOrders = readLocalOrders();
+    const idx = localOrders.findIndex((o) => o.id === orderId);
+    if (idx === -1) return { ok: false, error: 'Order not found.' };
+    const prevOrder = localOrders[idx];
+    const wasDeducted =
+      prevOrder.stockDeducted !== undefined
+        ? prevOrder.stockDeducted
+        : prevOrder.status !== 'Cancelled';
+    const shouldBeDeducted = status !== 'Cancelled' && status !== 'Pending';
+    let nextDeducted = wasDeducted;
+    let stockAction: 'deducted' | 'restored' | 'none' = 'none';
+
+    if (!wasDeducted && shouldBeDeducted) {
+      mutate((prev) => ({
+        ...prev,
+        products: prev.products.map((p) => {
+          const orderedForProd = prevOrder.items.filter((i) => i.productId === p.id);
+          if (orderedForProd.length === 0) return p;
+          const nextStock = { ...(p.sizeStock || {}) };
+          orderedForProd.forEach((it) => {
+            nextStock[it.size] = Math.max(0, getSizeStock(p, it.size) - it.quantity);
+          });
+          return { ...p, sizeStock: nextStock };
+        }),
+      }));
+      nextDeducted = true;
+      stockAction = 'deducted';
+    } else if (wasDeducted && status === 'Cancelled') {
+      mutate((prev) => ({
+        ...prev,
+        products: prev.products.map((p) => {
+          const orderedForProd = prevOrder.items.filter((i) => i.productId === p.id);
+          if (orderedForProd.length === 0) return p;
+          const nextStock = { ...(p.sizeStock || {}) };
+          orderedForProd.forEach((it) => {
+            nextStock[it.size] = getSizeStock(p, it.size) + it.quantity;
+          });
+          return { ...p, sizeStock: nextStock };
+        }),
+      }));
+      nextDeducted = false;
+      stockAction = 'restored';
+    }
+
+    const updatedOrder: Order = {
+      ...prevOrder,
+      status,
+      stockDeducted: nextDeducted,
+      trackingNumber:
+        trackingNumber !== undefined ? trackingNumber.trim() || undefined : prevOrder.trackingNumber,
+      updatedAt: new Date().toISOString(),
+    };
+    localOrders[idx] = updatedOrder;
+    writeLocalOrders(localOrders);
+    return { ok: true, order: updatedOrder, stockAction };
   };
 
   const deleteAdminOrder = async (
@@ -604,15 +775,23 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         headers: authHeaders(),
       });
       if (isJsonResponse(resp)) {
-        const data = (await resp.json()) as { ok?: boolean; error?: string };
-        if (resp.status === 401) setAdminAuthenticated(false);
-        if (resp.ok && data.ok) return { ok: true };
-        return { ok: false, error: data.error || 'Failed to remove order.' };
+        const data = (await resp.json()) as {
+          ok?: boolean;
+          missingBinding?: boolean;
+          error?: string;
+        };
+        if (resp.status !== 503 || !data.missingBinding) {
+          if (resp.status === 401) setAdminAuthenticated(false);
+          if (resp.ok && data.ok) return { ok: true };
+          return { ok: false, error: data.error || 'Failed to remove order.' };
+        }
       }
     } catch {
-      // ignore
+      // fallback below
     }
-    return { ok: false, error: 'Backend server unreachable.' };
+    const remaining = readLocalOrders().filter((o) => o.id !== orderId);
+    writeLocalOrders(remaining);
+    return { ok: true };
   };
 
   const updateProductInventory = async (
@@ -630,17 +809,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const data = (await resp.json()) as {
           ok?: boolean;
           store?: StoreConfig;
+          missingBinding?: boolean;
           error?: string;
         };
-        if (resp.status === 401) {
-          setAdminAuthenticated(false);
-          return { ok: false, error: data.error || 'Session expired. Please login again.' };
+        if (resp.status !== 503 || !data.missingBinding) {
+          if (resp.status === 401) {
+            setAdminAuthenticated(false);
+            return { ok: false, error: data.error || 'Session expired. Please login again.' };
+          }
+          if (resp.ok && data.ok && data.store) {
+            setStore(data.store);
+            return { ok: true };
+          }
+          return { ok: false, error: data.error || 'Inventory update failed.' };
         }
-        if (resp.ok && data.ok && data.store) {
-          setStore(data.store);
-          return { ok: true };
-        }
-        return { ok: false, error: data.error || 'Inventory update failed.' };
       }
     } catch {
       // Fallback for static hosting without local Node backend
@@ -682,6 +864,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         loginAdmin,
         logoutAdmin,
         changeAdminPassword,
+        cloudSyncWarning,
         hasLocalEdits,
       }}
     >

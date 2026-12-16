@@ -56,6 +56,7 @@ export const AdminPage: React.FC = () => {
     checkAdminSession,
     loginAdmin,
     logoutAdmin,
+    cloudSyncWarning,
   } = useStore();
 
   const [section, setSection] = useState<AdminSection>('overview');
@@ -355,6 +356,13 @@ export const AdminPage: React.FC = () => {
         <div className="bg-[#1A1611] text-[#F5E6BE] border-b border-[#C89F3C]/40 px-6 py-2.5 text-xs font-semibold flex items-center justify-center gap-2">
           <Check className="w-4 h-4 text-emerald-400" />
           <span>{bannerMsg}</span>
+        </div>
+      )}
+
+      {cloudSyncWarning && (
+        <div className="bg-amber-50 border-b border-amber-200 px-6 py-2.5 text-xs text-amber-900 flex items-center justify-center gap-2 text-center">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>{cloudSyncWarning}</span>
         </div>
       )}
 

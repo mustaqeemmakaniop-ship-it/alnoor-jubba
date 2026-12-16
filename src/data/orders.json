@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ANJ-20261216-1835",
+    "createdAt": "2026-12-16T09:21:23.581Z",
+    "updatedAt": "2026-12-16T09:22:56.054Z",
+    "source": "WhatsApp",
+    "stockDeducted": true,
+    "orderType": "Retail",
+    "paymentMethod": "WhatsApp Direct",
+    "status": "Confirmed",
+    "estimatedDelivery": "20 Dec – 23 Dec",
+    "address": {
+      "fullName": "WhatsApp Customer",
+      "phone": "",
+      "street": "Ordered directly via WhatsApp Chat",
+      "city": "",
+      "state": "",
+      "pincode": ""
+    },
+    "items": [
+      {
+        "productId": "prod-1797331518359",
+        "title": "Armani Jubba",
+        "fabric": "Lachka Armani",
+        "image": "/images/products/product-new-1.jpg",
+        "size": "52",
+        "color": "snow white",
+        "quantity": 7,
+        "unitPrice": 1299
+      }
+    ],
+    "subtotal": 9093,
+    "shippingFee": 0,
+    "total": 9093,
+    "hasQuoteItems": false
+  }
+]

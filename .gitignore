@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Production build & TS incremental cache
+dist/
+tsconfig.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+server/adminAuth.json
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

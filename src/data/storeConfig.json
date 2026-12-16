@@ -1,0 +1,1038 @@
+{
+  "brand": {
+    "name": "Al Noor Jubba",
+    "arabicTitle": "النور جُبّہ",
+    "handle": "@al_noor_jubba",
+    "instagramUrl": "https://www.instagram.com/al_noor_jubba?lqvp=ejNyZnc2ZGlkOHQw",
+    "whatsappNumber": "919023440052",
+    "whatsappDisplay": "+91 90234 40052",
+    "tagline": "Premium Islamic Wear",
+    "subTagline": "Kurta • Pathani • Arbi & Omani Jubba • Taaj & Amama",
+    "tradeMode": "Wholesale & Retail",
+    "shipping": "All India Shipping Available",
+    "address": "",
+    "stats": {
+      "followers": "624+",
+      "posts": "76",
+      "topReelViews": "203K+"
+    }
+  },
+  "hero": {
+    "headlinePrefix": "Royal Grace in",
+    "headlineGold": "Pure White & Gold",
+    "subtitle": "Handpicked Arbi & Omani Thobes, Giza Cotton & Armani Jubbas, Cotton Butter Kurtas & Pathanis — tailored for Jumu'ah, Nikah, and timeless Sunnah elegance.",
+    "showcaseIds": [
+      "ghiza-4",
+      "cotton-twill-1",
+      "omani-1",
+      "prod-1797331518359"
+    ]
+  },
+  "fabrics": [
+    {
+      "name": "Egyptian Giza Cotton",
+      "origin": "Breathable Heritage Weave",
+      "description": "Ultra-soft long-staple cotton prized for crisp collar structure, contrast trims, airy comfort during Salah, and effortless all-day drape.",
+      "count": "12 Pieces"
+    },
+    {
+      "name": "Lachka Armani",
+      "origin": "Royal Liquid Drape",
+      "description": "Signature fluid fall with contrast collar & cuff piping and square gold-finish buttons for Jumu'ah, Nikah, and Eid.",
+      "count": "6 Pieces"
+    },
+    {
+      "name": "Cotton Twill & Omani Weave",
+      "origin": "Structured Showroom Finish",
+      "description": "Crisp full-length Cotton Twill shirt-collar thobes and classic embroidered Omani tassel jubbas tailored for regal presence.",
+      "count": "3 Pieces"
+    },
+    {
+      "name": "Cotton Butter",
+      "origin": "Velvety Soft Comfort",
+      "description": "Silky-smooth matte Cotton Butter weave crafted for classic Kurta Payjama and Pathani sets in timeless ivory, sand, and sage shades.",
+      "count": "5 Pieces"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1797331518359",
+      "shortcode": "custom-1797331518359",
+      "title": "Armani Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Lachka Armani",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "sizeStock": {
+        "50": 3,
+        "52": 7,
+        "54": 5,
+        "56": 0
+      },
+      "codAvailable": true,
+      "price": 1299,
+      "priceLabel": "₹1299",
+      "badge": "New Arrival",
+      "highlightNote": "Premium Tailored Finish",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "Dec 15, 2026",
+      "image": "/images/products/product-new-1.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "New arrival at Al Noor Jubba. Order directly online or via WhatsApp.",
+      "colors": [
+        "snow white"
+      ],
+      "colorCount": 1
+    },
+    {
+      "id": "ghiza-4",
+      "shortcode": "ghiza-jubba-4",
+      "title": "Classic White & Olive Brown Ghiza Cotton Thobe",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Classic White & Olive Brown"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "badge": "Bestseller",
+      "highlightNote": "Stand Collar • Gold Hex Buttons • Pocket & Cuff Trim",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-4.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Classic White & Olive Brown Ghiza Cotton stand-collar thobe with premium gold buttons and contrast cuff & pocket trim.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 7,
+        "52": 8,
+        "54": 0,
+        "56": 2
+      }
+    },
+    {
+      "id": "cotton-twill-1",
+      "shortcode": "cotton-twill-1",
+      "title": "Pure White Cotton Twill Royal Shirt-Collar Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Cotton Twill",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58"
+      ],
+      "colors": [
+        "Pure White"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "badge": "Showroom Pick",
+      "highlightNote": "Crisp Shirt Collar • Gold Square Buttons",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/cotton-twill-1.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Full-length Pure White Cotton Twill Jubba tailored with structured shirt collar, front pocket, and gold square buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 8,
+        "52": 9,
+        "54": 2,
+        "56": 6,
+        "58": 7
+      }
+    },
+    {
+      "id": "omani-1",
+      "shortcode": "omani-jubba-1",
+      "title": "Royal Espresso Gold-Embroidered Omani Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Omani Weave",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58"
+      ],
+      "colors": [
+        "Espresso Brown & Gold"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "badge": "Omani Craft",
+      "highlightNote": "Traditional Tassel • Gold Placket & Cuff Embroidery",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/omani-jubba-1.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Authentic Omani Jubba in deep espresso brown featuring gold geometric neckline & placket embroidery and traditional tassel.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 9,
+        "52": 2,
+        "54": 6,
+        "56": 7,
+        "58": 0
+      }
+    },
+    {
+      "id": "armani-3",
+      "shortcode": "armani-jubba-3",
+      "title": "Pearl Ivory & Espresso Contrast Armani Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Lachka Armani",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58"
+      ],
+      "colors": [
+        "Pearl Ivory & Espresso"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "badge": "New Arrival",
+      "highlightNote": "Gold Square Buttons • Contrast Collar & Cuff Piping",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/armani-jubba-3.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Pearl Ivory Lachka Armani Jubba with deep espresso collar, placket & pocket piping and gold square buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 2,
+        "52": 6,
+        "54": 7,
+        "56": 8,
+        "58": 2
+      }
+    },
+    {
+      "id": "ghiza-7",
+      "shortcode": "ghiza-jubba-7",
+      "title": "White & Camel Tan Ghiza Cotton Contrast Collar Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "White & Camel Tan"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "badge": "Signature",
+      "highlightNote": "Pearl-Gold Buttons • Pocket Metal Bar",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-7.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Crisp White Ghiza Cotton Jubba with Camel Tan contrast collar & cuffs, pearl-gold buttons, and gold pocket bar.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 6,
+        "52": 7,
+        "54": 8,
+        "56": 2
+      }
+    },
+    {
+      "id": "kurta-butter-1",
+      "shortcode": "kurta-butter-1",
+      "title": "Cream Ivory Cotton Butter Kurta Payjama",
+      "category": "Kurta & Pathani",
+      "fabric": "Cotton Butter",
+      "sizes": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "colors": [
+        "Cream Ivory"
+      ],
+      "bottom": "Matching Payjama",
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "badge": "New Arrival",
+      "highlightNote": "Mandarin Collar • Pearl Button Placket",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/kurta-butter-1.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Cream Ivory Cotton Butter Kurta Payjama set with tailored mandarin collar and pearl-finish placket buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "36": 7,
+        "38": 8,
+        "40": 2,
+        "42": 10,
+        "44": 6
+      }
+    },
+    {
+      "id": "pathani-butter-1",
+      "shortcode": "pathani-butter-1",
+      "title": "Pure White Cotton Butter Royal Pathani",
+      "category": "Kurta & Pathani",
+      "fabric": "Cotton Butter",
+      "sizes": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44",
+        "46"
+      ],
+      "colors": [
+        "Pure White"
+      ],
+      "bottom": "Matching Salwar",
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "badge": "Classic White",
+      "highlightNote": "Crisp Shirt Collar • Metallic Snap Buttons",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/pathani-butter-1.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Pure Alabaster White Cotton Butter Pathani set with structured shirt collar and polished snap buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "36": 8,
+        "38": 2,
+        "40": 10,
+        "42": 6,
+        "44": 7,
+        "46": 2
+      }
+    },
+    {
+      "id": "armani-2",
+      "shortcode": "armani-jubba-2",
+      "title": "Mist Ice-Grey & Jet Black Armani Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Lachka Armani",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58"
+      ],
+      "colors": [
+        "Mist Ice-Grey & Black"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Gold Square Buttons • Contrast Piping",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/armani-jubba-2.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Mist Ice-Grey Lachka Armani Jubba with sharp black contrast collar & placket piping and gold-framed buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 2,
+        "52": 10,
+        "54": 6,
+        "56": 7,
+        "58": 2
+      }
+    },
+    {
+      "id": "armani-4",
+      "shortcode": "armani-jubba-4",
+      "title": "Dark Espresso & White Contrast Armani Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Lachka Armani",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58"
+      ],
+      "colors": [
+        "Espresso & White"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Gold Square Buttons • Contrast White Piping",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/armani-jubba-4.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Dark Espresso Brown Lachka Armani Jubba with crisp white collar, placket & pocket piping and gold buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 10,
+        "52": 6,
+        "54": 7,
+        "56": 2,
+        "58": 9
+      }
+    },
+    {
+      "id": "armani-5",
+      "shortcode": "armani-jubba-5",
+      "title": "Warm Sand Taupe & Black Armani Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Lachka Armani",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58"
+      ],
+      "colors": [
+        "Sand Taupe & Black"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Gold Square Buttons • Contrast Piping",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/armani-jubba-5.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Warm Sand Taupe Lachka Armani Jubba with black collar & placket piping and gold square buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 6,
+        "52": 7,
+        "54": 2,
+        "56": 9,
+        "58": 10
+      }
+    },
+    {
+      "id": "armani-6",
+      "shortcode": "armani-jubba-6",
+      "title": "Slate Ash Grey & White Armani Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Lachka Armani",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58"
+      ],
+      "colors": [
+        "Slate Grey & White"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Gold Square Buttons • Contrast White Piping",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/armani-jubba-6.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Slate Ash Grey Lachka Armani Jubba with crisp white collar, placket & pocket piping and gold square buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 7,
+        "52": 2,
+        "54": 9,
+        "56": 10,
+        "58": 6
+      }
+    },
+    {
+      "id": "cotton-twill-2",
+      "shortcode": "cotton-twill-2",
+      "title": "Obsidian Black Cotton Twill Shirt-Collar Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Cotton Twill",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56",
+        "58"
+      ],
+      "colors": [
+        "Obsidian Black"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Structured Shirt Collar • Gold Square Buttons",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/cotton-twill-2.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Full-length Obsidian Black Cotton Twill Jubba with crisp shirt collar, chest pocket, and gold square buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 2,
+        "52": 9,
+        "54": 10,
+        "56": 6,
+        "58": 2
+      }
+    },
+    {
+      "id": "ghiza-1",
+      "shortcode": "ghiza-jubba-1",
+      "title": "Olive Green & Aqua Blue Ghiza Cotton Thobe",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Olive Green & Aqua Blue"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Stand Collar • Gold Hex Buttons • Pocket & Cuff Trim",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-1.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Olive Green & Aqua Blue Ghiza Cotton stand-collar thobe with premium gold buttons and contrast cuff & pocket trim.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 9,
+        "52": 10,
+        "54": 6,
+        "56": 2
+      }
+    },
+    {
+      "id": "ghiza-2",
+      "shortcode": "ghiza-jubba-2",
+      "title": "Camel Brown & Ivory Ghiza Cotton Thobe",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Camel Brown & Ivory"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Stand Collar • Gold Hex Buttons • Ivory Trim",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-2.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Camel Brown & Ivory Ghiza Cotton stand-collar thobe with gold hexagonal buttons and ivory collar & cuff trim.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 10,
+        "52": 6,
+        "54": 2,
+        "56": 8
+      }
+    },
+    {
+      "id": "ghiza-3",
+      "shortcode": "ghiza-jubba-3",
+      "title": "Desert Sand & Olive Ghiza Cotton Thobe",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Desert Sand & Olive"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Stand Collar • Gold Hex Buttons • Olive Trim",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-3.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Desert Sand & Olive Green Ghiza Cotton stand-collar thobe with gold buttons and clean contrast trim.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 6,
+        "52": 2,
+        "54": 8,
+        "56": 9
+      }
+    },
+    {
+      "id": "ghiza-5",
+      "shortcode": "ghiza-jubba-5",
+      "title": "Warm Cream & Bronze Ghiza Cotton Thobe",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Warm Cream & Bronze"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Stand Collar • Gold Hex Buttons • Bronze Trim",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-5.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Warm Cream & Bronze Ghiza Cotton stand-collar thobe tailored with gold buttons and neat cuff trim.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 2,
+        "52": 8,
+        "54": 9,
+        "56": 10
+      }
+    },
+    {
+      "id": "ghiza-6",
+      "shortcode": "ghiza-jubba-6",
+      "title": "Aqua Blue & Olive Green Ghiza Cotton Thobe",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Aqua Blue & Olive Green"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Stand Collar • Gold Hex Buttons • Olive Trim",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-6.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Aqua Blue & Olive Green Ghiza Cotton stand-collar thobe with premium gold buttons and contrast cuff & pocket finish.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 8,
+        "52": 9,
+        "54": 10,
+        "56": 2
+      }
+    },
+    {
+      "id": "ghiza-8",
+      "shortcode": "ghiza-jubba-8",
+      "title": "White & Emerald Green Ghiza Cotton Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "White & Emerald Green"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Pearl-Gold Buttons • Pocket Metal Bar",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-8.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Pure White Ghiza Cotton Jubba with Emerald Green contrast collar & cuffs and gold-rimmed pearl buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 9,
+        "52": 10,
+        "54": 2,
+        "56": 7
+      }
+    },
+    {
+      "id": "ghiza-9",
+      "shortcode": "ghiza-jubba-9",
+      "title": "Sage Olive & White Collar Ghiza Cotton Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Sage Olive & White"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Gold Square Buttons • Contrast White Collar",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-9.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Sage Olive Ghiza Cotton Jubba with crisp white shirt collar, gold square buttons, and gold pocket badge.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 10,
+        "52": 2,
+        "54": 7,
+        "56": 8
+      }
+    },
+    {
+      "id": "ghiza-10",
+      "shortcode": "ghiza-jubba-10",
+      "title": "Pistachio Beige & Black Collar Ghiza Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Pistachio Beige & Black"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Contrast Black Collar & Cuffs • Gold Trim",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-10.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Soft Pistachio Beige Ghiza Cotton Jubba with black contrast shirt collar & cuffs and designer gold-rimmed buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 2,
+        "52": 7,
+        "54": 8,
+        "56": 9
+      }
+    },
+    {
+      "id": "ghiza-11",
+      "shortcode": "ghiza-jubba-11",
+      "title": "Jet Black & Ivory Collar Ghiza Cotton Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Jet Black & Ivory"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Gold Square Buttons • Ivory Contrast Collar",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-11.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Jet Black Ghiza Cotton Jubba finished with ivory contrast collar, royal gold square buttons, and pocket bar.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 7,
+        "52": 8,
+        "54": 9,
+        "56": 2
+      }
+    },
+    {
+      "id": "ghiza-12",
+      "shortcode": "ghiza-jubba-12",
+      "title": "Champagne Beige & Bronze Ghiza Cotton Jubba",
+      "category": "Jubba & Thobe",
+      "fabric": "Giza Cotton",
+      "sizes": [
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "colors": [
+        "Champagne Beige & Bronze"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Gold Rectangular Buttons • Bronze Collar",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/ghiza-jubba-12.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Champagne Beige Ghiza Cotton Jubba with bronze contrast shirt collar, gold rectangular buttons, and pocket bar.",
+      "codAvailable": true,
+      "sizeStock": {
+        "50": 8,
+        "52": 9,
+        "54": 2,
+        "56": 6
+      }
+    },
+    {
+      "id": "kurta-butter-2",
+      "shortcode": "kurta-butter-2",
+      "title": "Champagne Sand Cotton Butter Kurta Payjama",
+      "category": "Kurta & Pathani",
+      "fabric": "Cotton Butter",
+      "sizes": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "colors": [
+        "Champagne Sand"
+      ],
+      "bottom": "Matching Payjama",
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Mandarin Collar • Matching Covered Buttons",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/kurta-butter-2.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Champagne Sand Cotton Butter Kurta Payjama set with tailored mandarin collar and tonal covered button placket.",
+      "codAvailable": true,
+      "sizeStock": {
+        "36": 9,
+        "38": 2,
+        "40": 6,
+        "42": 7,
+        "44": 8
+      }
+    },
+    {
+      "id": "kurta-butter-3",
+      "shortcode": "kurta-butter-3",
+      "title": "Sage Steel-Blue Cotton Butter Kurta Payjama",
+      "category": "Kurta & Pathani",
+      "fabric": "Cotton Butter",
+      "sizes": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "colors": [
+        "Sage Steel-Blue"
+      ],
+      "bottom": "Matching Payjama",
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Mandarin Collar • Matching Covered Buttons",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/kurta-butter-3.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Sage Steel-Blue Cotton Butter Kurta Payjama set with soft silk-touch sheen and tonal covered buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "36": 2,
+        "38": 6,
+        "40": 7,
+        "42": 8,
+        "44": 2
+      }
+    },
+    {
+      "id": "pathani-butter-2",
+      "shortcode": "pathani-butter-2",
+      "title": "Khaki Beige Cotton Butter Royal Pathani",
+      "category": "Kurta & Pathani",
+      "fabric": "Cotton Butter",
+      "sizes": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44",
+        "46"
+      ],
+      "colors": [
+        "Khaki Beige"
+      ],
+      "bottom": "Matching Salwar",
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Crisp Shirt Collar • Metallic Snap Buttons",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "New Collection",
+      "image": "/images/catalog/pathani-butter-2.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/",
+      "caption": "Khaki Beige Cotton Butter Pathani set with structured shirt collar and smooth snap buttons.",
+      "codAvailable": true,
+      "sizeStock": {
+        "36": 6,
+        "38": 7,
+        "40": 8,
+        "42": 2,
+        "44": 10,
+        "46": 6
+      }
+    },
+    {
+      "id": "prod-5",
+      "shortcode": "Dc3TEjLDHoV",
+      "title": "Mufti Salman Azhari Taaj",
+      "category": "Taaj & Amama",
+      "fabric": "Hand-Wrapped Traditional Base",
+      "sizes": [
+        "21",
+        "21.5",
+        "22",
+        "22.5"
+      ],
+      "colors": [
+        "Emerald Green",
+        "Saffron Gold"
+      ],
+      "price": 700,
+      "priceLabel": "₹700",
+      "badge": "Limited Stock",
+      "highlightNote": "Authentic Azhari Crown Silhouette",
+      "shippingNote": "All India Delivery Service",
+      "dateLabel": "Sep 4, 2026",
+      "image": "/images/products/Dc3TEjLDHoV.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/p/Dc3TEjLDHoV/",
+      "caption": "Mufti Salman Azhari Taaj — Limited Stock, Sizes 21 to 22.5, All India Delivery Service.",
+      "codAvailable": true,
+      "sizeStock": {
+        "21": 7,
+        "22": 2,
+        "21.5": 8,
+        "22.5": 10
+      }
+    },
+    {
+      "id": "prod-19",
+      "shortcode": "DbfR5kUDN4u",
+      "title": "Plain Azhari Amama Sharif",
+      "category": "Taaj & Amama",
+      "fabric": "Fine Sunnah Cotton Weave",
+      "sizes": [
+        "Free Size"
+      ],
+      "colors": [
+        "Emerald",
+        "Teal",
+        "Beige",
+        "Pearl Grey",
+        "Rose"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "badge": "Sunnah Essential",
+      "highlightNote": "Rich Royal Shades • Soft Wrapping Finish",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "Aug 1, 2026",
+      "image": "/images/products/DbfR5kUDN4u.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/p/DbfR5kUDN4u/",
+      "caption": "Plain Azhari Amama Sharif — Now Available at Al Noor Jubba.",
+      "codAvailable": true,
+      "sizeStock": {
+        "Free Size": 8
+      }
+    },
+    {
+      "id": "prod-20",
+      "shortcode": "DbFxqi2DOSZ",
+      "title": "Double Shaded Azhari Amama Sharif (4m)",
+      "category": "Taaj & Amama",
+      "fabric": "Dual-Tone Heritage Cotton",
+      "sizes": [
+        "4 Meter"
+      ],
+      "price": null,
+      "priceLabel": "Inquiry on WhatsApp",
+      "highlightNote": "Full 4 Meter Length • Double Shaded",
+      "shippingNote": "All India Shipping Available",
+      "dateLabel": "Jul 22, 2026",
+      "image": "/images/products/DbFxqi2DOSZ.jpg",
+      "instagramUrl": "https://www.instagram.com/al_noor_jubba/p/DbFxqi2DOSZ/",
+      "caption": "Double Shaded Azhari Amama Sharif — Length: 4 Meter.",
+      "codAvailable": true,
+      "sizeStock": {
+        "4 Meter": 2
+      }
+    }
+  ],
+  "reels": [
+    {
+      "shortcode": "DaqfXAOMRs2",
+      "title": "Eid-e-Milad Arbi Thobe + Free Broach",
+      "views": "203K",
+      "image": "/images/products/DaqfXAOMRs2.jpg",
+      "url": "https://www.instagram.com/al_noor_jubba/reel/DaqfXAOMRs2/"
+    },
+    {
+      "shortcode": "DbY37ohsiVF",
+      "title": "Restocked on High Demand — Arbi Jubba",
+      "views": "182K",
+      "image": "/images/products/DbY37ohsiVF.jpg",
+      "url": "https://www.instagram.com/al_noor_jubba/reel/DbY37ohsiVF/"
+    },
+    {
+      "shortcode": "DXTYGucDGlo",
+      "title": "Classic Plain Kurta Payjama Collection",
+      "views": "145K",
+      "image": "/images/products/DXTYGucDGlo.jpg",
+      "url": "https://www.instagram.com/al_noor_jubba/reel/DXTYGucDGlo/"
+    },
+    {
+      "shortcode": "DYTuyf-sJ9j",
+      "title": "Best Quality Plain Kurta Payjama",
+      "views": "112K",
+      "image": "/images/products/DYTuyf-sJ9j.jpg",
+      "url": "https://www.instagram.com/al_noor_jubba/reel/DYTuyf-sJ9j/"
+    },
+    {
+      "shortcode": "DVUDEGEDGbf",
+      "title": "Full Collar Royal Jubba / Thobe",
+      "views": "52.2K",
+      "image": "/images/products/DVUDEGEDGbf.jpg",
+      "url": "https://www.instagram.com/al_noor_jubba/reel/DVUDEGEDGbf/"
+    },
+    {
+      "shortcode": "Dcn8jjrseob",
+      "title": "Arbi Chinese Collar Ghiza Thobe",
+      "views": "37.6K",
+      "image": "/images/products/Dcn8jjrseob.jpg",
+      "url": "https://www.instagram.com/al_noor_jubba/reel/Dcn8jjrseob/"
+    }
+  ]
+}

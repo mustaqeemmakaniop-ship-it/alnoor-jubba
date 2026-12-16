@@ -331,6 +331,11 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                         })),
                       });
                       setBagOrderRef(generateOrderRef());
+                      window.setTimeout(() => {
+                        onClear();
+                        setNote('');
+                        onClose();
+                      }, 150);
                     }}
                     className="w-full py-3.5 rounded-full btn-royal-gold text-white text-xs font-bold uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-md"
                   >

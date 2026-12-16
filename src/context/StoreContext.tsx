@@ -1,9 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   BrandInfo,
+  DEFAULT_CATEGORIES,
   DEFAULT_STORE_CONFIG,
   FabricItem,
   getSizeStock,
+  getStoreCategories,
   HeroConfig,
   Order,
   OrderItem,
@@ -81,6 +83,9 @@ interface StoreContextValue {
   updateReel: (index: number, patch: Partial<ReelItem>) => void;
   upsertProduct: (product: Product) => void;
   deleteProduct: (id: string) => void;
+  addCategory: (name: string) => { ok: boolean; error?: string };
+  renameCategory: (oldName: string, newName: string) => { ok: boolean; error?: string };
+  deleteCategory: (name: string, reassignTo?: string) => { ok: boolean; error?: string };
   toggleShowcaseId: (id: string) => void;
   uploadImageFile: (file: File) => Promise<string>;
   saveToDisk: () => Promise<{ ok: boolean; mode: 'disk' | 'browser'; message: string }>;
@@ -135,6 +140,9 @@ function loadInitialStore(): { config: StoreConfig; hasLocal: boolean } {
           config: {
             brand: { ...DEFAULT_STORE_CONFIG.brand, ...parsed.brand },
             hero: { ...DEFAULT_STORE_CONFIG.hero, ...parsed.hero },
+            categories: Array.isArray(parsed.categories)
+              ? parsed.categories
+              : DEFAULT_STORE_CONFIG.categories || DEFAULT_CATEGORIES,
             fabrics: Array.isArray(parsed.fabrics) ? parsed.fabrics : DEFAULT_STORE_CONFIG.fabrics,
             products: parsed.products,
             reels: Array.isArray(parsed.reels) ? parsed.reels : DEFAULT_STORE_CONFIG.reels,
@@ -446,6 +454,65 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         showcaseIds: prev.hero.showcaseIds.filter((sid) => sid !== id),
       },
     }));
+  };
+
+  const addCategory = (name: string): { ok: boolean; error?: string } => {
+    const clean = name.trim();
+    if (!clean) return { ok: false, error: 'Category name is required.' };
+    const existing = getStoreCategories(store);
+    if (existing.some((c) => c.toLowerCase() === clean.toLowerCase())) {
+      return { ok: false, error: `Category "${clean}" already exists.` };
+    }
+    mutate((prev) => ({
+      ...prev,
+      categories: [...getStoreCategories(prev), clean],
+    }));
+    return { ok: true };
+  };
+
+  const renameCategory = (oldName: string, newName: string): { ok: boolean; error?: string } => {
+    const clean = newName.trim();
+    if (!clean) return { ok: false, error: 'New category name is required.' };
+    const existing = getStoreCategories(store);
+    if (
+      clean.toLowerCase() !== oldName.toLowerCase() &&
+      existing.some((c) => c.toLowerCase() === clean.toLowerCase())
+    ) {
+      return { ok: false, error: `Category "${clean}" already exists.` };
+    }
+    mutate((prev) => ({
+      ...prev,
+      categories: getStoreCategories(prev).map((c) => (c === oldName ? clean : c)),
+      products: prev.products.map((p) =>
+        p.category === oldName ? { ...p, category: clean } : p
+      ),
+    }));
+    return { ok: true };
+  };
+
+  const deleteCategory = (
+    name: string,
+    reassignTo?: string
+  ): { ok: boolean; error?: string } => {
+    const existing = getStoreCategories(store);
+    const remaining = existing.filter((c) => c !== name);
+    if (remaining.length === 0) {
+      return { ok: false, error: 'At least one category must remain in the catalog.' };
+    }
+    const fallbackCat =
+      reassignTo && remaining.includes(reassignTo) ? reassignTo : remaining[0];
+    mutate((prev) => {
+      const rem = getStoreCategories(prev).filter((c) => c !== name);
+      const target = reassignTo && rem.includes(reassignTo) ? reassignTo : rem[0];
+      return {
+        ...prev,
+        categories: rem,
+        products: prev.products.map((p) =>
+          p.category === name ? { ...p, category: target || fallbackCat } : p
+        ),
+      };
+    });
+    return { ok: true };
   };
 
   const toggleShowcaseId = (id: string) => {
@@ -846,6 +913,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         updateReel,
         upsertProduct,
         deleteProduct,
+        addCategory,
+        renameCategory,
+        deleteCategory,
         toggleShowcaseId,
         uploadImageFile,
         saveToDisk,

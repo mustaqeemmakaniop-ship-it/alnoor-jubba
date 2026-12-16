@@ -10,7 +10,7 @@ import {
   Package,
   X,
 } from 'lucide-react';
-import { Product, ProductCategory, getSizeStock, getTotalStock } from '../../data/products';
+import { getSizeStock, getStoreCategories, getTotalStock, Product } from '../../data/products';
 import { useStore } from '../../context/StoreContext';
 
 interface AdminProductsTabProps {
@@ -51,8 +51,9 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({ onNotify }) 
     saveToDisk,
   } = useStore();
 
+  const categories = getStoreCategories(store);
   const [search, setSearch] = useState('');
-  const [catFilter, setCatFilter] = useState<'All' | ProductCategory>('All');
+  const [catFilter, setCatFilter] = useState<string>('All');
   const [draft, setDraft] = useState<Product | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [sizesInput, setSizesInput] = useState('');
@@ -177,13 +178,15 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({ onNotify }) 
           </div>
           <select
             value={catFilter}
-            onChange={(e) => setCatFilter(e.target.value as 'All' | ProductCategory)}
+            onChange={(e) => setCatFilter(e.target.value)}
             className="px-3.5 py-2 rounded-full bg-[#FAF5EA] border border-[#E2D1AA] text-xs font-semibold text-[#5A5041]"
           >
             <option value="All">All Categories ({store.products.length})</option>
-            <option value="Jubba & Thobe">Jubba &amp; Thobe</option>
-            <option value="Kurta & Pathani">Kurta &amp; Pathani</option>
-            <option value="Taaj & Amama">Taaj &amp; Amama</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -275,14 +278,17 @@ export const AdminProductsTab: React.FC<AdminProductsTabProps> = ({ onNotify }) 
                 </label>
                 <select
                   value={draft.category}
-                  onChange={(e) =>
-                    setDraft({ ...draft, category: e.target.value as Product['category'] })
-                  }
+                  onChange={(e) => setDraft({ ...draft, category: e.target.value })}
                   className="w-full px-3.5 py-2 rounded-xl bg-[#FDFBF7] border border-[#E2D1AA]"
                 >
-                  <option value="Jubba & Thobe">Jubba &amp; Thobe</option>
-                  <option value="Kurta & Pathani">Kurta &amp; Pathani</option>
-                  <option value="Taaj & Amama">Taaj &amp; Amama</option>
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                  {!categories.includes(draft.category) && (
+                    <option value={draft.category}>{draft.category}</option>
+                  )}
                 </select>
               </div>
 

@@ -1,12 +1,18 @@
 import defaultStoreJson from './storeConfig.json';
 
-export type ProductCategory = 'All' | 'Jubba & Thobe' | 'Kurta & Pathani' | 'Taaj & Amama';
+export type ProductCategory = string;
+
+export const DEFAULT_CATEGORIES: string[] = [
+  'Jubba & Thobe',
+  'Kurta & Pathani',
+  'Taaj & Amama',
+];
 
 export interface Product {
   id: string;
   shortcode: string;
   title: string;
-  category: Exclude<ProductCategory, 'All'>;
+  category: string;
   fabric: string;
   sizes: string[];
   sizeStock?: Record<string, number>;
@@ -71,6 +77,7 @@ export interface ReelItem {
 export interface StoreConfig {
   brand: BrandInfo;
   hero: HeroConfig;
+  categories?: string[];
   fabrics: FabricItem[];
   products: Product[];
   reels: ReelItem[];
@@ -175,6 +182,26 @@ export function getSizeAvailability(product: Product, size: string): {
     status: 'in_stock',
     label: `In Stock (${stock} available)`,
   };
+}
+
+/** Returns unique store categories, keeping configured order plus any category used on products. */
+export function getStoreCategories(store: StoreConfig): string[] {
+  const base =
+    Array.isArray(store.categories) && store.categories.length > 0
+      ? store.categories
+      : DEFAULT_CATEGORIES;
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const cat of [...base, ...store.products.map((p) => p.category)]) {
+    const clean = String(cat || '').trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(clean);
+    }
+  }
+  return out.length > 0 ? out : [...DEFAULT_CATEGORIES];
 }
 
 export const DEFAULT_STORE_CONFIG = defaultStoreJson as unknown as StoreConfig;

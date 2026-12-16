@@ -18,13 +18,17 @@ import {
   EyeOff,
   LogOut,
   ArrowLeft,
+  FolderTree,
 } from 'lucide-react';
-import { Order, getSizeStock, getTotalStock } from '../data/products';
+import { getSizeStock, getStoreCategories, getTotalStock, Order } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { RoyalCrest } from '../components/RoyalOrnaments';
 
 const AdminProductsTab = lazy(() =>
   import('../components/admin/AdminProductsTab').then((m) => ({ default: m.AdminProductsTab }))
+);
+const AdminCategoriesTab = lazy(() =>
+  import('../components/admin/AdminCategoriesTab').then((m) => ({ default: m.AdminCategoriesTab }))
 );
 const AdminStockTab = lazy(() =>
   import('../components/admin/AdminStockTab').then((m) => ({ default: m.AdminStockTab }))
@@ -42,7 +46,7 @@ const TabFallback = () => (
   </div>
 );
 
-type AdminSection = 'overview' | 'products' | 'stock' | 'orders' | 'settings';
+type AdminSection = 'overview' | 'products' | 'categories' | 'stock' | 'orders' | 'settings';
 
 export const AdminPage: React.FC = () => {
   const {
@@ -160,9 +164,12 @@ export const AdminPage: React.FC = () => {
     e.target.value = '';
   };
 
+  const categories = getStoreCategories(store);
+
   const navItems = [
     { id: 'overview' as const, label: 'Dashboard Overview', icon: LayoutDashboard },
     { id: 'products' as const, label: `Products (${store.products.length})`, icon: ShoppingBag },
+    { id: 'categories' as const, label: `Categories (${categories.length})`, icon: FolderTree },
     { id: 'stock' as const, label: 'Stock & Quantities', icon: Package },
     { id: 'orders' as const, label: `Orders (${orders.length})`, icon: ClipboardList },
     { id: 'settings' as const, label: 'Brand, Hero & Media', icon: Settings },
@@ -509,6 +516,7 @@ export const AdminPage: React.FC = () => {
 
           <Suspense fallback={<TabFallback />}>
             {section === 'products' && <AdminProductsTab onNotify={notify} />}
+            {section === 'categories' && <AdminCategoriesTab onNotify={notify} />}
             {section === 'stock' && <AdminStockTab onNotify={notify} />}
             {section === 'orders' && (
               <AdminOrdersTab

@@ -4,9 +4,9 @@ import {
   generateOrderRef,
   getSizeAvailability,
   getSizeStock,
+  getStoreCategories,
   getTotalStock,
   Product,
-  ProductCategory,
 } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { RoyalDivider } from './RoyalOrnaments';
@@ -16,15 +16,7 @@ interface CatalogSectionProps {
   onQuickAdd: (product: Product, chosenSize?: string) => void;
 }
 
-const CATEGORIES: ProductCategory[] = [
-  'All',
-  'Jubba & Thobe',
-  'Kurta & Pathani',
-  'Taaj & Amama',
-];
-
-const FABRIC_FILTERS = [
-  'All Fabrics',
+const DEFAULT_FABRIC_FILTERS = [
   'Giza Cotton',
   'Lachka Armani',
   'Cotton Twill',
@@ -34,7 +26,19 @@ const FABRIC_FILTERS = [
 
 export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQuickAdd }) => {
   const { store, logWhatsAppOrder } = useStore();
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
+  const categories = useMemo(() => ['All', ...getStoreCategories(store)], [store]);
+  const fabricFilters = useMemo(() => {
+    const extra = store.products
+      .map((p) => p.fabric)
+      .filter(
+        (f) =>
+          f &&
+          !DEFAULT_FABRIC_FILTERS.some((df) => f.toLowerCase().includes(df.toLowerCase())) &&
+          !f.toLowerCase().includes('ghiza')
+      );
+    return ['All Fabrics', ...Array.from(new Set([...DEFAULT_FABRIC_FILTERS, ...extra]))];
+  }, [store.products]);
+  const [activeCategory, setActiveCategory] = useState<string>('All');
   const [activeFabric, setActiveFabric] = useState<string>('All Fabrics');
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -104,7 +108,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
         <div className="mt-10 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[#FAF5EA] border border-[#E7D8B6]">
-              {CATEGORIES.map((cat) => {
+              {categories.map((cat) => {
                 const isActive = activeCategory === cat;
                 return (
                   <button
@@ -142,7 +146,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
             <span className="text-[11px] uppercase tracking-[0.18em] text-[#8A7E6A] mr-1">
               Fabric:
             </span>
-            {FABRIC_FILTERS.map((fab) => {
+            {fabricFilters.map((fab) => {
               const active = activeFabric === fab;
               return (
                 <button

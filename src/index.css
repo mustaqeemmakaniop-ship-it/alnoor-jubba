@@ -24,6 +24,16 @@
     font-family: var(--font-sans);
     background-color: #FDFBF7;
     color: #181510;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
   }
 
   ::-webkit-scrollbar {

@@ -32,7 +32,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ open, onClose })
         exit={{ opacity: 0 }}
         transition={{ duration: 0.16 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 bg-[#181510]/50 flex items-center justify-center p-4"
+        className="fixed inset-0 z-50 bg-[#181510]/50 flex items-center justify-center p-4 overflow-hidden"
       >
         <motion.div
           role="dialog"
@@ -64,7 +64,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ open, onClose })
             </div>
           </div>
 
-          <div className="space-y-4 text-xs max-h-[65vh] overflow-y-auto pr-1">
+          <div className="space-y-4 text-xs max-h-[65dvh] overflow-y-auto overscroll-contain pr-1">
             {sizeGuide.sections.map((section) => {
               const colClass =
                 section.entries.length >= 6

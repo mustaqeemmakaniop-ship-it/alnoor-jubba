@@ -98,7 +98,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.16 }}
-        className="fixed inset-0 z-50 bg-[#181510]/55 flex items-center justify-center p-4 overflow-y-auto"
+        className="fixed inset-0 z-50 bg-[#181510]/55 flex items-center justify-center p-3 sm:p-4 overflow-hidden"
         onClick={onClose}
       >
         <motion.div
@@ -110,7 +110,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
           exit={{ opacity: 0, scale: 0.97, y: 10 }}
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#FDFBF7] rounded-3xl border border-[#DFCCA2] shadow-[0_32px_90px_rgba(24,21,16,0.28)] my-auto will-change-transform"
+          className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto overscroll-contain bg-[#FDFBF7] rounded-3xl border border-[#DFCCA2] shadow-[0_32px_90px_rgba(24,21,16,0.28)] my-auto will-change-transform"
         >
           <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
             <button

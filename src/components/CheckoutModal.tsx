@@ -206,14 +206,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-50 bg-[#181510]/60 backdrop-blur-[2px] flex items-center justify-center p-0 sm:p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#181510]/60 backdrop-blur-[2px] flex items-start sm:items-center justify-center p-0 sm:p-4 overflow-hidden"
         >
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.99 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full max-w-4xl min-h-screen sm:min-h-0 sm:max-h-[92vh] bg-[#FDFBF7] sm:rounded-3xl border border-[#DFCCA2] shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-4xl h-[100dvh] sm:h-auto sm:max-h-[92vh] bg-[#FDFBF7] sm:rounded-3xl border border-[#DFCCA2] shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="px-5 sm:px-7 py-4 bg-white border-b border-[#EFE5D0] flex items-center justify-between gap-3 shrink-0">
@@ -249,7 +249,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <form
               onSubmit={handleConfirmOrder}
               noValidate
-              className="flex-1 overflow-y-auto p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6"
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-7 pb-10 sm:pb-7 grid grid-cols-1 lg:grid-cols-12 gap-6"
             >
               {/* Left: Mandatory Customer Form */}
               <div className="lg:col-span-7 space-y-4">
@@ -447,7 +447,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </span>
                   </div>
 
-                  <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
+                  <div className="space-y-3 sm:max-h-64 sm:overflow-y-auto sm:pr-1">
                     {liveItems.map((item) => (
                       <div key={item.key} className="flex gap-3 text-xs">
                         <img

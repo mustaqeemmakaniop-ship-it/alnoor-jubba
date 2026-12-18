@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, Check } from 'lucide-react';
 import { Product, getSizeStock } from './data/products';
@@ -109,8 +109,18 @@ function StorefrontContent() {
 
   const totalCount = bag.reduce((sum, item) => sum + item.quantity, 0);
 
+  const hasOverlayOpen = Boolean(selectedProduct || bagOpen || checkoutOpen || sizeGuideOpen);
+  useEffect(() => {
+    if (!hasOverlayOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [hasOverlayOpen]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#181510] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#181510] overflow-x-clip">
       <Navbar
         bagCount={totalCount}
         onOpenBag={() => setBagOpen(true)}

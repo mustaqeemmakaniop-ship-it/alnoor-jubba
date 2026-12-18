@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { Lock } from 'lucide-react';
+import { Lock, Plus, RotateCcw, Ruler, Trash2 } from 'lucide-react';
+import {
+  DEFAULT_SIZE_GUIDE,
+  getStoreSizeGuide,
+  SizeGuideSection,
+} from '../../data/products';
 import { useStore } from '../../context/StoreContext';
 
 interface AdminSettingsTabProps {
@@ -11,11 +16,74 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({ onNotify }) 
     store,
     updateBrand,
     updateHero,
+    updateSizeGuide,
     updateFabric,
     updateReel,
     uploadImageFile,
     changeAdminPassword,
   } = useStore();
+
+  const sizeGuide = getStoreSizeGuide(store);
+
+  const patchSection = (sectionIndex: number, patch: Partial<SizeGuideSection>) => {
+    const nextSections = sizeGuide.sections.map((sec, i) =>
+      i === sectionIndex ? { ...sec, ...patch } : sec
+    );
+    updateSizeGuide({ ...sizeGuide, sections: nextSections });
+  };
+
+  const updateEntry = (
+    sectionIndex: number,
+    entryIndex: number,
+    field: 'size' | 'detail',
+    value: string
+  ) => {
+    const targetSec = sizeGuide.sections[sectionIndex];
+    const nextEntries = targetSec.entries.map((entry, idx) =>
+      idx === entryIndex ? { ...entry, [field]: value } : entry
+    );
+    patchSection(sectionIndex, { entries: nextEntries });
+  };
+
+  const addEntry = (sectionIndex: number) => {
+    const targetSec = sizeGuide.sections[sectionIndex];
+    patchSection(sectionIndex, {
+      entries: [...targetSec.entries, { size: 'New', detail: 'Details' }],
+    });
+  };
+
+  const removeEntry = (sectionIndex: number, entryIndex: number) => {
+    const targetSec = sizeGuide.sections[sectionIndex];
+    patchSection(sectionIndex, {
+      entries: targetSec.entries.filter((_, idx) => idx !== entryIndex),
+    });
+  };
+
+  const addSection = () => {
+    updateSizeGuide({
+      ...sizeGuide,
+      sections: [
+        ...sizeGuide.sections,
+        {
+          id: `sec-${Date.now()}`,
+          title: `${sizeGuide.sections.length + 1}. New Category Sizing`,
+          description: '',
+          entries: [{ size: 'M', detail: 'Standard Fit' }],
+        },
+      ],
+    });
+  };
+
+  const removeSection = (sectionIndex: number) => {
+    if (sizeGuide.sections.length <= 1) {
+      onNotify('Kam se kam 1 Size Guide section rehna zaroori hai.');
+      return;
+    }
+    updateSizeGuide({
+      ...sizeGuide,
+      sections: sizeGuide.sections.filter((_, idx) => idx !== sectionIndex),
+    });
+  };
 
   const [curPw, setCurPw] = useState('');
   const [newPw, setNewPw] = useState('');
@@ -342,6 +410,151 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({ onNotify }) 
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Size Guide Editor */}
+      <div className="bg-white rounded-3xl border border-[#E5D7B7] p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F2E9D6] pb-3">
+          <div className="flex items-center gap-2">
+            <Ruler className="w-4 h-4 text-[#B08727]" />
+            <div>
+              <h3 className="font-display text-lg text-[#1A1611]">Size Guide Editor</h3>
+              <p className="text-[11px] text-[#756A58]">
+                Customer Size Guide popup ke sizes, measurements aur sections yahan se edit karein
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={addSection}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-royal-gold text-white text-xs font-semibold cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add Section</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                updateSizeGuide(DEFAULT_SIZE_GUIDE);
+                onNotify('Size Guide defaults restored!');
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF5EA] border border-[#D4B56A] text-xs font-semibold text-[#7D5C13] cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset Default</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#756A58] mb-1">
+              Size Guide Heading
+            </label>
+            <input
+              type="text"
+              value={sizeGuide.title}
+              onChange={(e) => updateSizeGuide({ ...sizeGuide, title: e.target.value })}
+              className="w-full px-3.5 py-2 rounded-xl bg-[#FDFBF7] border border-[#E2D1AA]"
+            />
+          </div>
+          <div>
+            <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#756A58] mb-1">
+              Size Guide Subtitle
+            </label>
+            <input
+              type="text"
+              value={sizeGuide.subtitle}
+              onChange={(e) => updateSizeGuide({ ...sizeGuide, subtitle: e.target.value })}
+              className="w-full px-3.5 py-2 rounded-xl bg-[#FDFBF7] border border-[#E2D1AA]"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          {sizeGuide.sections.map((section, sIdx) => (
+            <div
+              key={section.id}
+              className="p-4 rounded-2xl bg-[#FDFBF7] border border-[#E6D7B6] space-y-3 text-xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <input
+                  type="text"
+                  value={section.title}
+                  onChange={(e) => patchSection(sIdx, { title: e.target.value })}
+                  placeholder="Section Title"
+                  className="flex-1 min-w-[220px] px-3 py-2 rounded-xl bg-white border border-[#E2D1AA] font-semibold text-[#1A1611]"
+                />
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => addEntry(sIdx)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-[#D4B56A] text-[11px] font-semibold text-[#7D5C13] hover:bg-[#FAF5EA] cursor-pointer"
+                  >
+                    <Plus className="w-3 h-3" />
+                    <span>Add Size</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removeSection(sIdx)}
+                    title="Delete Section"
+                    className="p-2 rounded-full bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#756A58] mb-1">
+                  Description / Extra Sizing Note (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={section.description || ''}
+                  onChange={(e) => patchSection(sIdx, { description: e.target.value })}
+                  placeholder="e.g. Taaj Cap Sizes: 21, 21.5, 22, 22.5 inches..."
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#E2D1AA]"
+                />
+              </div>
+
+              {section.entries.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {section.entries.map((entry, eIdx) => (
+                    <div
+                      key={`${section.id}-edit-${eIdx}`}
+                      className="flex items-center gap-1.5 bg-white p-2 rounded-xl border border-[#EAE0CA]"
+                    >
+                      <input
+                        type="text"
+                        value={entry.size}
+                        onChange={(e) => updateEntry(sIdx, eIdx, 'size', e.target.value)}
+                        placeholder="Size (50)"
+                        className="w-20 px-2.5 py-1.5 rounded-lg bg-[#FDFBF7] border border-[#E2D1AA] font-bold text-center text-[#1A1611]"
+                      />
+                      <input
+                        type="text"
+                        value={entry.detail}
+                        onChange={(e) => updateEntry(sIdx, eIdx, 'detail', e.target.value)}
+                        placeholder={`5'2" – 5'4"`}
+                        className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-[#FDFBF7] border border-[#E2D1AA] text-[#5A5041]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeEntry(sIdx, eIdx)}
+                        aria-label="Remove size"
+                        className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 cursor-pointer shrink-0"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </div>
 

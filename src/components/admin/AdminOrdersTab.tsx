@@ -159,17 +159,28 @@ export const AdminOrdersTab: React.FC<AdminOrdersTabProps> = ({
                   </div>
                   <div className="p-3.5 rounded-2xl bg-[#FDFBF7] border border-[#EFE5D0] space-y-1">
                     <p className="text-[10px] uppercase tracking-wider font-bold text-[#8E6A18]">
-                      Customer Note / Address
+                      Customer &amp; Delivery Details
+                    </p>
+                    <p className="text-[#1A1611] font-semibold">
+                      {order.address.fullName}
+                      {hasPhone ? (
+                        <span className="font-normal text-[#5A5041]"> • +91 {order.address.phone}</span>
+                      ) : null}
                     </p>
                     <p className="text-[#3E372C]">
                       {order.address.street}
                       {order.address.landmark ? ` (Near ${order.address.landmark})` : ''}
                     </p>
                     {(order.address.city || order.address.state || order.address.pincode) && (
-                      <p className="text-[#5A5041]">
+                      <p className="text-[#5A5041] font-medium">
                         {order.address.city}
                         {order.address.state ? `, ${order.address.state}` : ''}
-                        {order.address.pincode ? ` - ${order.address.pincode}` : ''}
+                        {order.address.pincode ? ` — PIN: ${order.address.pincode}` : ''}
+                      </p>
+                    )}
+                    {order.customerNotes && (
+                      <p className="text-[#7D5C13] italic pt-0.5">
+                        Note: {order.customerNotes}
                       </p>
                     )}
                   </div>

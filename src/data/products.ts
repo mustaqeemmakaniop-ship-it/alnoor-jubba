@@ -74,10 +74,29 @@ export interface ReelItem {
   url: string;
 }
 
+export interface SizeGuideEntry {
+  size: string;
+  detail: string;
+}
+
+export interface SizeGuideSection {
+  id: string;
+  title: string;
+  description?: string;
+  entries: SizeGuideEntry[];
+}
+
+export interface SizeGuideConfig {
+  title: string;
+  subtitle: string;
+  sections: SizeGuideSection[];
+}
+
 export interface StoreConfig {
   brand: BrandInfo;
   hero: HeroConfig;
   categories?: string[];
+  sizeGuide?: SizeGuideConfig;
   fabrics: FabricItem[];
   products: Product[];
   reels: ReelItem[];
@@ -202,6 +221,61 @@ export function getStoreCategories(store: StoreConfig): string[] {
     }
   }
   return out.length > 0 ? out : [...DEFAULT_CATEGORIES];
+}
+
+export const DEFAULT_SIZE_GUIDE: SizeGuideConfig = {
+  title: 'Al Noor Jubba Size Guide',
+  subtitle: 'Authentic sizing across our Thobes, Kurtas, Pathanis & Taaj',
+  sections: [
+    {
+      id: 'jubba',
+      title: '1. Arbi, Omani & Yamni Jubba / Thobe (Length Based)',
+      entries: [
+        { size: '50', detail: '5\'2" – 5\'4"' },
+        { size: '52', detail: '5\'5" – 5\'6"' },
+        { size: '54', detail: '5\'7" – 5\'9"' },
+        { size: '56', detail: '5\'10" – 6\'0"' },
+        { size: '58', detail: '6\'1" +' },
+      ],
+    },
+    {
+      id: 'kurta',
+      title: '2. Kurta & Pathani Sets (Chest Size)',
+      entries: [
+        { size: '36', detail: 'XS / Slim' },
+        { size: '38', detail: 'Small' },
+        { size: '40', detail: 'Medium' },
+        { size: '42', detail: 'Large' },
+        { size: '44', detail: 'XL' },
+        { size: '46', detail: 'XXL' },
+      ],
+    },
+    {
+      id: 'taaj',
+      title: '3. Mufti Salman Azhari Taaj & Amama',
+      description:
+        'Taaj Cap Sizes: 21, 21.5, 22, 22.5 inches head circumference • Double-Shaded Amama Length: 4 Meters',
+      entries: [],
+    },
+  ],
+};
+
+/** Returns configured Size Guide or falls back to default sections. */
+export function getStoreSizeGuide(store: StoreConfig): SizeGuideConfig {
+  const sg = store.sizeGuide;
+  if (!sg || !Array.isArray(sg.sections) || sg.sections.length === 0) {
+    return DEFAULT_SIZE_GUIDE;
+  }
+  return {
+    title: sg.title?.trim() || DEFAULT_SIZE_GUIDE.title,
+    subtitle: sg.subtitle?.trim() || DEFAULT_SIZE_GUIDE.subtitle,
+    sections: sg.sections.map((sec, idx) => ({
+      id: sec.id || `sec-${idx + 1}`,
+      title: sec.title || `Section ${idx + 1}`,
+      description: sec.description,
+      entries: Array.isArray(sec.entries) ? sec.entries : [],
+    })),
+  };
 }
 
 export const DEFAULT_STORE_CONFIG = defaultStoreJson as unknown as StoreConfig;

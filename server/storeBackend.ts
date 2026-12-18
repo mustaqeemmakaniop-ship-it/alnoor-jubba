@@ -368,6 +368,15 @@ export async function handleStoreApiRequest(
       const body = JSON.parse(await readJsonBody(req)) as {
         orderId?: string;
         note?: string;
+        address?: {
+          fullName?: string;
+          phone?: string;
+          street?: string;
+          landmark?: string;
+          city?: string;
+          state?: string;
+          pincode?: string;
+        };
         items?: Array<{
           productId: string;
           size: string;
@@ -422,6 +431,7 @@ export async function handleStoreApiRequest(
         0
       );
       const nowIso = new Date().toISOString();
+      const addr = body.address;
       const order: Order = {
         id: orderId,
         createdAt: nowIso,
@@ -434,12 +444,16 @@ export async function handleStoreApiRequest(
         estimatedDelivery: computeEstimatedDelivery(),
         customerNotes: body.note?.trim() || undefined,
         address: {
-          fullName: 'WhatsApp Customer',
-          phone: '',
-          street: body.note?.trim() || 'Ordered directly via WhatsApp Chat',
-          city: '',
-          state: '',
-          pincode: '',
+          fullName: addr?.fullName?.trim() || 'WhatsApp Customer',
+          phone: normalizePhone(addr?.phone || ''),
+          street:
+            addr?.street?.trim() ||
+            body.note?.trim() ||
+            'Ordered directly via WhatsApp Chat',
+          landmark: addr?.landmark?.trim() || undefined,
+          city: addr?.city?.trim() || '',
+          state: addr?.state?.trim() || '',
+          pincode: addr?.pincode?.trim() || '',
         },
         items: verifiedItems,
         subtotal,

@@ -14,6 +14,7 @@ import {
   Product,
   ReelItem,
   ShippingAddress,
+  SizeGuideConfig,
   StoreConfig,
 } from '../data/products';
 
@@ -79,6 +80,7 @@ interface StoreContextValue {
   store: StoreConfig;
   updateBrand: (patch: Partial<BrandInfo>) => void;
   updateHero: (patch: Partial<HeroConfig>) => void;
+  updateSizeGuide: (sizeGuide: SizeGuideConfig) => void;
   updateFabric: (index: number, patch: Partial<FabricItem>) => void;
   updateReel: (index: number, patch: Partial<ReelItem>) => void;
   upsertProduct: (product: Product) => void;
@@ -96,6 +98,7 @@ interface StoreContextValue {
   logWhatsAppOrder: (input: {
     orderId: string;
     note?: string;
+    address?: Partial<ShippingAddress>;
     items: Array<{ productId: string; size: string; color?: string; quantity: number }>;
   }) => void;
   fetchAdminOrders: () => Promise<Order[]>;
@@ -419,6 +422,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }));
   };
 
+  const updateSizeGuide = (sizeGuide: SizeGuideConfig) => {
+    mutate((prev) => ({ ...prev, sizeGuide }));
+  };
+
   const updateFabric = (index: number, patch: Partial<FabricItem>) => {
     mutate((prev) => ({
       ...prev,
@@ -634,6 +641,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const logWhatsAppOrder = (input: {
     orderId: string;
     note?: string;
+    address?: Partial<ShippingAddress>;
     items: Array<{ productId: string; size: string; color?: string; quantity: number }>;
   }) => {
     const saveFallbackLead = () => {
@@ -659,6 +667,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         0
       );
       const nowIso = new Date().toISOString();
+      const addr = input.address;
       const lead: Order = {
         id: input.orderId,
         createdAt: nowIso,
@@ -671,12 +680,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         estimatedDelivery: '4–7 days across India',
         customerNotes: input.note?.trim() || undefined,
         address: {
-          fullName: 'WhatsApp Customer',
-          phone: '',
-          street: input.note?.trim() || 'Ordered directly via WhatsApp Chat',
-          city: '',
-          state: '',
-          pincode: '',
+          fullName: addr?.fullName?.trim() || 'WhatsApp Customer',
+          phone: addr?.phone?.replace(/\D/g, '').slice(-10) || '',
+          street:
+            addr?.street?.trim() ||
+            input.note?.trim() ||
+            'Ordered directly via WhatsApp Chat',
+          landmark: addr?.landmark?.trim() || undefined,
+          city: addr?.city?.trim() || '',
+          state: addr?.state?.trim() || '',
+          pincode: addr?.pincode?.trim() || '',
         },
         items: verifiedItems,
         subtotal,
@@ -909,6 +922,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         store,
         updateBrand,
         updateHero,
+        updateSizeGuide,
         updateFabric,
         updateReel,
         upsertProduct,

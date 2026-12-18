@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Ruler } from 'lucide-react';
+import { getStoreSizeGuide } from '../data/products';
+import { useStore } from '../context/StoreContext';
 
 interface SizeGuideModalProps {
   open: boolean;
@@ -8,6 +10,9 @@ interface SizeGuideModalProps {
 }
 
 export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ open, onClose }) => {
+  const { store } = useStore();
+  const sizeGuide = getStoreSizeGuide(store);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -54,72 +59,46 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ open, onClose })
               <Ruler className="w-4 h-4 text-[#B08727]" />
             </div>
             <div>
-              <h2 className="font-display text-xl text-[#1A1611]">Al Noor Jubba Size Guide</h2>
-              <p className="text-xs text-[#756A58]">
-                Authentic sizing across our Thobes, Kurtas, Pathanis &amp; Taaj
-              </p>
+              <h2 className="font-display text-xl text-[#1A1611]">{sizeGuide.title}</h2>
+              <p className="text-xs text-[#756A58]">{sizeGuide.subtitle}</p>
             </div>
           </div>
 
-          <div className="space-y-5 text-xs">
-            <div className="bg-white rounded-2xl border border-[#EAE0CA] p-4">
-              <h3 className="font-display text-sm font-semibold text-[#8E6A18] mb-2">
-                1. Arbi, Omani &amp; Yamni Jubba / Thobe (Length Based)
-              </h3>
-              <div className="grid grid-cols-5 gap-2 text-center">
-                {[
-                  { sz: '50', ht: '5\'2" – 5\'4"' },
-                  { sz: '52', ht: '5\'5" – 5\'6"' },
-                  { sz: '54', ht: '5\'7" – 5\'9"' },
-                  { sz: '56', ht: '5\'10" – 6\'0"' },
-                  { sz: '58', ht: '6\'1" +' },
-                ].map((r) => (
-                  <div
-                    key={r.sz}
-                    className="p-2.5 rounded-xl bg-[#FAF6EC] border border-[#EDE3CE]"
-                  >
-                    <p className="font-bold text-[#1A1611] text-sm">{r.sz}</p>
-                    <p className="text-[10px] text-[#756A58] mt-0.5">{r.ht}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="space-y-4 text-xs max-h-[65vh] overflow-y-auto pr-1">
+            {sizeGuide.sections.map((section) => {
+              const colClass =
+                section.entries.length >= 6
+                  ? 'grid grid-cols-3 sm:grid-cols-6 gap-2 text-center'
+                  : section.entries.length === 5
+                  ? 'grid grid-cols-2 sm:grid-cols-5 gap-2 text-center'
+                  : 'grid grid-cols-2 sm:grid-cols-4 gap-2 text-center';
 
-            <div className="bg-white rounded-2xl border border-[#EAE0CA] p-4">
-              <h3 className="font-display text-sm font-semibold text-[#8E6A18] mb-2">
-                2. Kurta &amp; Pathani Sets (Chest Size)
-              </h3>
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-                {[
-                  { sz: '36', fit: 'XS / Slim' },
-                  { sz: '38', fit: 'Small' },
-                  { sz: '40', fit: 'Medium' },
-                  { sz: '42', fit: 'Large' },
-                  { sz: '44', fit: 'XL' },
-                  { sz: '46', fit: 'XXL' },
-                ].map((r) => (
-                  <div
-                    key={r.sz}
-                    className="p-2.5 rounded-xl bg-[#FAF6EC] border border-[#EDE3CE]"
-                  >
-                    <p className="font-bold text-[#1A1611] text-sm">{r.sz}</p>
-                    <p className="text-[10px] text-[#756A58] mt-0.5">{r.fit}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-[#EAE0CA] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 className="font-display text-sm font-semibold text-[#8E6A18]">
-                  3. Mufti Salman Azhari Taaj &amp; Amama
-                </h3>
-                <p className="text-[#6E6556] mt-0.5">
-                  Taaj Cap Sizes: <strong>21, 21.5, 22, 22.5</strong> inches head circumference •
-                  Double-Shaded Amama Length: <strong>4 Meters</strong>
-                </p>
-              </div>
-            </div>
+              return (
+                <div key={section.id} className="bg-white rounded-2xl border border-[#EAE0CA] p-4 space-y-2">
+                  <h3 className="font-display text-sm font-semibold text-[#8E6A18]">
+                    {section.title}
+                  </h3>
+                  {section.description && (
+                    <p className="text-[#6E6556] leading-relaxed">{section.description}</p>
+                  )}
+                  {section.entries.length > 0 && (
+                    <div className={colClass}>
+                      {section.entries.map((entry, idx) => (
+                        <div
+                          key={`${section.id}-${idx}`}
+                          className="p-2.5 rounded-xl bg-[#FAF6EC] border border-[#EDE3CE]"
+                        >
+                          <p className="font-bold text-[#1A1611] text-sm">{entry.size}</p>
+                          {entry.detail && (
+                            <p className="text-[10px] text-[#756A58] mt-0.5">{entry.detail}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </motion.div>
       </motion.div>

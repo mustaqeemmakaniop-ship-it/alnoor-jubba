@@ -172,7 +172,7 @@ export const AdminPage: React.FC = () => {
     { id: 'categories' as const, label: `Categories (${categories.length})`, icon: FolderTree },
     { id: 'stock' as const, label: 'Stock & Quantities', icon: Package },
     { id: 'orders' as const, label: `Orders (${orders.length})`, icon: ClipboardList },
-    { id: 'settings' as const, label: 'Brand, Hero & Media', icon: Settings },
+    { id: 'settings' as const, label: 'Brand, Media & Size Guide', icon: Settings },
   ];
 
   if (adminAuthChecking) {

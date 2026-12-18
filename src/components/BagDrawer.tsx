@@ -1,17 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
   Trash2,
   Plus,
   Minus,
-  MessageCircle,
+  ArrowRight,
   ShoppingBag,
   PackageCheck,
   AlertCircle,
 } from 'lucide-react';
 import {
-  generateOrderRef,
   getSizeAvailability,
   getSizeStock,
   Product,
@@ -33,6 +32,7 @@ interface BagDrawerProps {
   onUpdateQty: (key: string, delta: number) => void;
   onRemove: (key: string) => void;
   onClear: () => void;
+  onProceedToCheckout: () => void;
 }
 
 export const BagDrawer: React.FC<BagDrawerProps> = ({
@@ -42,18 +42,10 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   onUpdateQty,
   onRemove,
   onClear,
+  onProceedToCheckout,
 }) => {
-  const { store, logWhatsAppOrder } = useStore();
+  const { store } = useStore();
   const brand = store.brand;
-
-  const [note, setNote] = useState('');
-  const [bagOrderRef, setBagOrderRef] = useState<string>(() => generateOrderRef());
-
-  useEffect(() => {
-    if (open) {
-      setBagOrderRef(generateOrderRef());
-    }
-  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -80,34 +72,6 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   const hasOutOfStockConflict = liveItems.some(
     (i) => i.stock === 0 || i.quantity > i.stock
   );
-
-  const buildWhatsAppOrderUrl = () => {
-    const itemLines = liveItems.map((item, idx) => {
-      const unitLabel = item.product.price
-        ? `₹${item.product.price * item.quantity}`
-        : 'Ask Price';
-      return `${idx + 1}. *${item.product.title}*\n   • Size: ${item.size}${
-        item.color ? ` | Shade: ${item.color}` : ''
-      } | Fabric: ${item.product.fabric}\n   • Qty: ${item.quantity} | Price: ${unitLabel}`;
-    });
-
-    const lines = [
-      `Assalamu Alaikum *${brand.name}*!`,
-      `I would like to place a *Retail Order*:`,
-      `*Order Ref:* ${bagOrderRef}`,
-      '',
-      ...itemLines,
-      '',
-      knownSubtotal > 0
-        ? `*Estimated Total:* ₹${knownSubtotal}${hasQuoteItems ? ' (+ Quote items)' : ''}`
-        : '*Order Pricing:* Please share retail price & stock confirmation',
-      note.trim() ? `*Note / City:* ${note.trim()}` : '',
-      '',
-      'Please confirm stock & share WhatsApp order details.',
-    ].filter((l) => l !== undefined && l !== null);
-
-    return `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
-  };
 
   return (
     <AnimatePresence>
@@ -260,25 +224,11 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                       </div>
                     );
                   })}
-
-                  {/* Optional Note / City for WhatsApp Message */}
-                  <div className="p-3.5 rounded-2xl bg-white border border-[#EAE0CA] space-y-1.5">
-                    <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#756A58]">
-                      City / Delivery Note (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      placeholder="e.g. Mumbai • Need before Friday"
-                      className="w-full px-3 py-2 rounded-xl bg-[#FDFBF7] border border-[#E2D1AA] text-xs focus:outline-none focus:border-[#C89F3C]"
-                    />
-                  </div>
                 </>
               )}
             </div>
 
-            {/* Footer: Direct WhatsApp Order */}
+            {/* Footer: Proceed to Checkout */}
             {liveItems.length > 0 && (
               <div className="p-5 bg-white border-t border-[#EFE5D0] space-y-3">
                 <div className="flex items-center justify-between text-xs text-[#5A5041]">
@@ -311,42 +261,22 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                     disabled
                     className="w-full py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 bg-neutral-200 text-neutral-500 cursor-not-allowed"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <AlertCircle className="w-4 h-4" />
                     <span>Adjust Unavailable Item</span>
                   </button>
                 ) : (
-                  <a
-                    href={buildWhatsAppOrderUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      logWhatsAppOrder({
-                        orderId: bagOrderRef,
-                        note,
-                        items: liveItems.map((i) => ({
-                          productId: i.product.id,
-                          size: i.size,
-                          color: i.color,
-                          quantity: i.quantity,
-                        })),
-                      });
-                      setBagOrderRef(generateOrderRef());
-                      window.setTimeout(() => {
-                        onClear();
-                        setNote('');
-                        onClose();
-                      }, 150);
-                    }}
-                    className="w-full py-3.5 rounded-full btn-royal-gold text-white text-xs font-bold uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-md"
+                  <button
+                    type="button"
+                    onClick={onProceedToCheckout}
+                    className="w-full py-3.5 rounded-full btn-royal-gold text-white text-xs font-bold uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 shadow-md cursor-pointer"
                   >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>Order on WhatsApp</span>
-                  </a>
+                    <span>Proceed to Checkout</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 )}
 
                 <p className="text-[10px] text-center text-[#8A7E6A]">
-                  Opens WhatsApp chat with {brand.whatsappDisplay} with all selected items &amp;
-                  sizes ready.
+                  Next step: Enter delivery details &amp; confirm order on WhatsApp.
                 </p>
               </div>
             )}

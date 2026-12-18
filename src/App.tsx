@@ -10,6 +10,7 @@ import { FabricsAndCraft } from './components/FabricsAndCraft';
 import { ReelsShowcase } from './components/ReelsShowcase';
 import { ProductModal } from './components/ProductModal';
 import { BagDrawer, BagItem } from './components/BagDrawer';
+import { CheckoutModal } from './components/CheckoutModal';
 import { SizeGuideModal } from './components/SizeGuideModal';
 import { Footer } from './components/Footer';
 
@@ -30,6 +31,7 @@ function StorefrontContent() {
   const { store } = useStore();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [bagOpen, setBagOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [bag, setBag] = useState<BagItem[]>([]);
   const [toast, setToast] = useState<{ msg: string; showBagAction?: boolean } | null>(null);
@@ -138,6 +140,25 @@ function StorefrontContent() {
         onUpdateQty={updateQty}
         onRemove={removeItem}
         onClear={() => setBag([])}
+        onProceedToCheckout={() => {
+          setBagOpen(false);
+          setCheckoutOpen(true);
+        }}
+      />
+
+      <CheckoutModal
+        open={checkoutOpen}
+        items={bag}
+        onClose={() => setCheckoutOpen(false)}
+        onBackToBag={() => {
+          setCheckoutOpen(false);
+          setBagOpen(true);
+        }}
+        onOrderConfirmed={(orderId) => {
+          setBag([]);
+          setCheckoutOpen(false);
+          showToast(`Order ${orderId} saved & WhatsApp opened!`);
+        }}
       />
 
       <SizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} />

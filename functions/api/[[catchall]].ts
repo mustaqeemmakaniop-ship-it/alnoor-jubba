@@ -73,6 +73,10 @@ function generateOrderId(): string {
   return `ANJ-${y}${m}${day}-${rand}`;
 }
 
+function normalizePhone(raw: string): string {
+  return String(raw || '').replace(/\D/g, '').slice(-10);
+}
+
 function getStockForSize(product: Product, size: string): number {
   if (!product.sizeStock) return 10;
   const val = product.sizeStock[size];

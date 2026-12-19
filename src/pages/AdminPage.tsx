@@ -8,7 +8,6 @@ import {
   Save,
   Download,
   Upload,
-  RotateCcw,
   ExternalLink,
   Check,
   AlertTriangle,
@@ -53,7 +52,6 @@ export const AdminPage: React.FC = () => {
     store,
     fetchAdminOrders,
     saveToDisk,
-    resetToDefaults,
     importConfigJson,
     adminAuthenticated,
     adminAuthChecking,
@@ -325,18 +323,6 @@ export const AdminPage: React.FC = () => {
             onChange={handleImport}
             className="hidden"
           />
-
-          <button
-            type="button"
-            onClick={() => {
-              resetToDefaults();
-              notify('Catalog reset to defaults. Click "Save Permanently" to sync.');
-            }}
-            title="Reset catalog defaults"
-            className="p-2 rounded-full bg-white border border-[#E2D1AA] hover:border-red-300 text-[#6E6556] hover:text-red-600 cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </button>
 
           <a
             href="/"

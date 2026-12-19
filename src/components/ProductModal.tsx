@@ -7,11 +7,10 @@ import {
   Check,
   Truck,
   Sparkles,
-  MessageCircle,
   AlertCircle,
   Bell,
 } from 'lucide-react';
-import { generateOrderRef, getSizeAvailability, getSizeStock, Product } from '../data/products';
+import { getSizeAvailability, getSizeStock, Product } from '../data/products';
 import { useStore } from '../context/StoreContext';
 
 interface ProductModalProps {
@@ -21,12 +20,11 @@ interface ProductModalProps {
 }
 
 export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, onAddToBag }) => {
-  const { store, logWhatsAppOrder } = useStore();
+  const { store } = useStore();
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [selectedColor, setSelectedColor] = useState<string | undefined>(undefined);
   const [quantity, setQuantity] = useState<number>(1);
   const [added, setAdded] = useState(false);
-  const [modalOrderRef, setModalOrderRef] = useState<string>(() => generateOrderRef());
 
   useEffect(() => {
     if (product) {
@@ -35,7 +33,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
       setSelectedColor(product.colors?.[0]);
       setQuantity(1);
       setAdded(false);
-      setModalOrderRef(generateOrderRef());
     }
   }, [product]);
 
@@ -56,27 +53,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
     (sz) => sz !== selectedSize && getSizeStock(product, sz) > 0
   );
 
-  const whatsappMessage = isOutOfStock
-    ? [
-        `Assalamu Alaikum ${store.brand.name}!`,
-        `Please notify me when this size is back in stock:`,
-        `• Product: ${product.title}`,
-        `• Fabric: ${product.fabric}`,
-        `• Requested Size (Out of Stock): ${selectedSize}`,
-      ].join('\n')
-    : [
-        `Assalamu Alaikum ${store.brand.name}!`,
-        `I would like to order:`,
-        `• Order Ref: ${modalOrderRef}`,
-        `• Product: ${product.title}`,
-        `• Fabric: ${product.fabric}`,
-        `• Size: ${selectedSize}`,
-        `• Qty: ${quantity}`,
-        selectedColor ? `• Shade: ${selectedColor}` : null,
-        product.price ? `• Listed Price: ₹${product.price}` : `• Please share price & availability`,
-      ]
-        .filter(Boolean)
-        .join('\n');
+  const whatsappMessage = [
+    `Assalamu Alaikum ${store.brand.name}!`,
+    `Please notify me when this size is back in stock:`,
+    `• Product: ${product.title}`,
+    `• Fabric: ${product.fabric}`,
+    `• Requested Size (Out of Stock): ${selectedSize}`,
+  ].join('\n');
 
   const handleSizeClick = (sz: string) => {
     setSelectedSize(sz);
@@ -332,15 +315,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
                   type="button"
                   disabled={isOutOfStock}
                   onClick={handleAdd}
-                  className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border text-xs font-bold uppercase tracking-[0.14em] transition-all ${
+                  className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] transition-all ${
                     isOutOfStock
-                      ? 'bg-neutral-100 border-neutral-200 text-neutral-400 cursor-not-allowed'
-                      : 'border-[#C89F3C] bg-[#FBF6EA] hover:bg-[#F4E9CF] text-[#7D5C13] cursor-pointer'
+                      ? 'bg-neutral-100 border border-neutral-200 text-neutral-400 cursor-not-allowed'
+                      : 'btn-royal-gold text-white shadow-sm cursor-pointer'
                   }`}
                 >
                   {added ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-700" />
+                      <Check className="w-4 h-4 text-white" />
                       <span>Added to Royal Bag</span>
                     </>
                   ) : (
@@ -350,33 +333,19 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
                     </>
                   )}
                 </button>
-                <a
-                  href={`https://wa.me/${store.brand.whatsappNumber}?text=${encodeURIComponent(
-                    whatsappMessage
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => {
-                    if (!isOutOfStock) {
-                      logWhatsAppOrder({
-                        orderId: modalOrderRef,
-                        items: [
-                          {
-                            productId: product.id,
-                            size: selectedSize,
-                            color: selectedColor,
-                            quantity,
-                          },
-                        ],
-                      });
-                      setModalOrderRef(generateOrderRef());
-                    }
-                  }}
-                  className="flex-1 btn-royal-gold inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-white text-xs font-bold uppercase tracking-[0.14em] shadow-sm"
-                >
-                  {isOutOfStock ? <Bell className="w-4 h-4" /> : <MessageCircle className="w-4 h-4" />}
-                  <span>{isOutOfStock ? 'Notify Me on WhatsApp' : 'Order on WhatsApp'}</span>
-                </a>
+                {isOutOfStock && (
+                  <a
+                    href={`https://wa.me/${store.brand.whatsappNumber}?text=${encodeURIComponent(
+                      whatsappMessage
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 btn-royal-gold inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-white text-xs font-bold uppercase tracking-[0.14em] shadow-sm"
+                  >
+                    <Bell className="w-4 h-4" />
+                    <span>Notify Me on WhatsApp</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

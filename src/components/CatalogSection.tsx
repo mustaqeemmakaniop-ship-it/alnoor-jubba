@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Eye, ShoppingBag, Search, Sparkles, Play, MessageCircle } from 'lucide-react';
+import { Eye, ShoppingBag, Search, Sparkles, Play } from 'lucide-react';
 import {
-  generateOrderRef,
   getSizeAvailability,
   getSizeStock,
   getStoreCategories,
@@ -25,7 +24,7 @@ const DEFAULT_FABRIC_FILTERS = [
 ];
 
 export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQuickAdd }) => {
-  const { store, logWhatsAppOrder } = useStore();
+  const { store } = useStore();
   const categories = useMemo(() => ['All', ...getStoreCategories(store)], [store]);
   const fabricFilters = useMemo(() => {
     const extra = store.products
@@ -43,7 +42,6 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
   const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>({});
-  const [cardOrderRef, setCardOrderRef] = useState<string>(() => generateOrderRef());
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -201,11 +199,6 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
                   selectedSizes[product.id] || firstInStock || product.sizes[0] || 'Standard';
                 const sizeAvail = getSizeAvailability(product, activeSize);
                 const sizeOut = sizeAvail.stock === 0;
-                const cardWaText = encodeURIComponent(
-                  sizeOut
-                    ? `Assalamu Alaikum ${store.brand.name}! Please notify me when "${product.title}" (Size ${activeSize}) is back in stock.`
-                    : `Assalamu Alaikum ${store.brand.name}! I want to order "${product.title}" (${product.fabric}, Size ${activeSize}, ${product.priceLabel}).\n*Order Ref:* ${cardOrderRef}`
-                );
 
                 return (
                   <article
@@ -343,41 +336,17 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
                             disabled={totalStock === 0 || sizeOut}
                             onClick={() => onQuickAdd(product, activeSize)}
                             aria-label={`Add ${product.title} Size ${activeSize} to Royal Bag`}
-                            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border text-[11px] font-semibold uppercase tracking-wider transition-colors duration-150 ${
+                            className={`w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors duration-150 ${
                               totalStock === 0 || sizeOut
-                                ? 'bg-neutral-100 border-neutral-200 text-neutral-400 cursor-not-allowed'
-                                : 'bg-[#FAF5EA] hover:bg-[#F2E5C7] text-[#7D5C13] border-[#E2D1AA] cursor-pointer'
+                                ? 'bg-neutral-100 border border-neutral-200 text-neutral-400 cursor-not-allowed'
+                                : 'btn-royal-gold text-white shadow-xs cursor-pointer'
                             }`}
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
-                            <span>{totalStock === 0 || sizeOut ? 'Unavailable' : 'Add'}</span>
+                            <span>
+                              {totalStock === 0 || sizeOut ? 'Unavailable' : 'Add to Bag'}
+                            </span>
                           </button>
-
-                          <a
-                            href={`https://wa.me/${store.brand.whatsappNumber}?text=${cardWaText}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => {
-                              if (!sizeOut) {
-                                logWhatsAppOrder({
-                                  orderId: cardOrderRef,
-                                  items: [
-                                    {
-                                      productId: product.id,
-                                      size: activeSize,
-                                      color: product.colors?.[0],
-                                      quantity: 1,
-                                    },
-                                  ],
-                                });
-                                setCardOrderRef(generateOrderRef());
-                              }
-                            }}
-                            className="flex-1 btn-royal-gold inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-white text-[11px] font-bold uppercase tracking-wider shadow-xs"
-                          >
-                            <MessageCircle className="w-3.5 h-3.5" />
-                            <span>{sizeOut ? 'Notify' : 'WhatsApp'}</span>
-                          </a>
                         </div>
                       </div>
                     </div>

@@ -351,7 +351,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const refreshStoreFromServer = useCallback(async () => {
     try {
-      const resp = await fetch('/api/store');
+      const resp = await fetch('/api/store', { cache: 'no-store' });
       if (resp.ok && isJsonResponse(resp)) {
         const data = (await resp.json()) as { ok?: boolean; store?: StoreConfig };
         if (data.ok && data.store) {
@@ -598,6 +598,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const next: StoreConfig = {
         brand: { ...DEFAULT_STORE_CONFIG.brand, ...parsed.brand },
         hero: { ...DEFAULT_STORE_CONFIG.hero, ...parsed.hero },
+        categories: Array.isArray(parsed.categories) ? parsed.categories : DEFAULT_STORE_CONFIG.categories,
+        sizeGuide: parsed.sizeGuide ?? DEFAULT_STORE_CONFIG.sizeGuide,
         fabrics: Array.isArray(parsed.fabrics) ? parsed.fabrics : DEFAULT_STORE_CONFIG.fabrics,
         products: parsed.products,
         reels: Array.isArray(parsed.reels) ? parsed.reels : DEFAULT_STORE_CONFIG.reels,

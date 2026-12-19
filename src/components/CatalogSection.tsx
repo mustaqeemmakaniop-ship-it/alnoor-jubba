@@ -105,7 +105,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
         {/* Controls */}
         <div className="mt-10 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[#FAF5EA] border border-[#E7D8B6]">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-1.5 sm:pb-1.5 sm:pt-1.5 sm:inline-flex sm:flex-wrap sm:gap-1.5 sm:rounded-full sm:bg-[#FAF5EA] sm:border sm:border-[#E7D8B6]">
               {categories.map((cat) => {
                 const isActive = activeCategory === cat;
                 return (
@@ -113,10 +113,10 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold tracking-[0.1em] uppercase transition-colors duration-150 cursor-pointer ${
+                    className={`shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs font-semibold tracking-[0.1em] uppercase transition-colors duration-150 cursor-pointer ${
                       isActive
                         ? 'btn-royal-gold text-white shadow-sm'
-                        : 'text-[#5A5041] hover:text-[#9A741E]'
+                        : 'bg-[#FAF5EA] border border-[#E7D8B6] text-[#5A5041] hover:text-[#9A741E] sm:bg-transparent sm:border-transparent'
                     }`}
                   >
                     {cat}

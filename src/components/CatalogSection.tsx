@@ -92,11 +92,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
             </span>
             <span className="text-[#C89F3C]">→</span>
             <span className="px-3 py-1 rounded-full bg-[#FAF5EA] border border-[#E5D6B5]">
-              2. Add to Bag or Tap WhatsApp
+              2. Add to Bag &amp; Checkout
             </span>
             <span className="text-[#C89F3C]">→</span>
             <span className="px-3 py-1 rounded-full bg-[#FAF5EA] border border-[#E5D6B5]">
-              3. Instant WhatsApp Order
+              3. Confirm on WhatsApp
             </span>
           </div>
           <RoyalDivider className="pt-2" />
@@ -105,7 +105,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onQuickView, onQ
         {/* Controls */}
         <div className="mt-10 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[#FAF5EA] border border-[#E7D8B6]">
+            <div className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[#FAF5EA] border border-[#E7D8B6]">
               {categories.map((cat) => {
                 const isActive = activeCategory === cat;
                 return (
